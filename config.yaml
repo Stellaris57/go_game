@@ -1,0 +1,57 @@
+ai:
+  default_difficulty: intermediate
+  katago_model: /path/to/model.bin.gz
+  katago_path: /path/to/katago
+  max_thinking_time: 30
+application:
+  author: Team Go
+  name: Go Game
+  version: 1.0.0
+client:
+  board_theme: classic
+  enable_animations: true
+  enable_sounds: true
+  language: ru
+  stone_texture: glass
+  theme: dark
+database:
+  max_overflow: 40
+  pool_size: 20
+  url: postgresql+asyncpg://user:password@localhost/gogame
+game:
+  default_board_size: 19
+  default_handicap: 0
+  default_komi: 6.5
+  default_rules: japanese
+  time_controls:
+    blitz:
+      byo_yomi: 5x30
+      main_time: 300
+    long:
+      byo_yomi: 10x60
+      main_time: 3600
+    standard:
+      byo_yomi: 5x60
+      main_time: 1800
+logging:
+  backup_count: 5
+  file: logs/app.log
+  level: INFO
+  max_size_mb: 100
+paths:
+  data_dir: data/
+  games_dir: data/games/
+  logs_dir: logs/
+  sgf_dir: data/sgf/
+  temp_dir: tmp/
+security:
+  password_min_length: 8
+  require_email_verification: false
+  secret_key: change_this_in_production
+  token_expire_minutes: 30
+server:
+  debug: true
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+theme: dark
